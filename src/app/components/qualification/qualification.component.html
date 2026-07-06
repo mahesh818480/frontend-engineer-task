@@ -1,0 +1,119 @@
+<h2>Qualification Details</h2>
+<form [formGroup]="qualificationForm">
+    <mat-accordion multi>
+        <!-- Last Qualification -->
+        <mat-expansion-panel [expanded]="lastPanelOpen">
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Last Qualification
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div formGroupName="lastQualification" class="row">
+                <mat-form-field appearance="outline">
+                    <mat-label>Qualification</mat-label>
+                    <input matInput formControlName="qualification">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Year</mat-label>
+                    <mat-select formControlName="year">
+                        <mat-option *ngFor="let year of years" [value]="year">
+                            {{year}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>College</mat-label>
+                    <input matInput formControlName="college">
+                </mat-form-field>
+            </div>
+        </mat-expansion-panel>
+        <!-- Extra Qualification -->
+        <mat-expansion-panel [expanded]="extraPanelOpen">
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Any Extra Qualification
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div formGroupName="extraQualification" class="row">
+                <mat-form-field appearance="outline">
+                    <mat-label>Qualification</mat-label>
+                    <input matInput formControlName="qualification">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Year</mat-label>
+                    <mat-select formControlName="year">
+                        <mat-option *ngFor="let year of years" [value]="year">
+                            {{year}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>College</mat-label>
+                    <input matInput formControlName="college">
+                </mat-form-field>
+            </div>
+        </mat-expansion-panel>
+        <!-- Senior Secondary -->
+        <mat-expansion-panel [expanded]="seniorPanelOpen">
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Senior Secondary
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div formGroupName="seniorSecondary" class="row">
+                <mat-form-field appearance="outline">
+                    <mat-label>Qualification</mat-label>
+                    <input matInput formControlName="qualification">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Year</mat-label>
+                    <mat-select formControlName="year">
+                        <mat-option *ngFor="let year of years" [value]="year">
+                            {{year}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>College</mat-label>
+                    <input matInput formControlName="college">
+                </mat-form-field>
+            </div>
+        </mat-expansion-panel>
+        <!-- Secondary -->
+        <mat-expansion-panel [expanded]="secondaryPanelOpen">
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Secondary
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div formGroupName="secondary" class="row">
+                <mat-form-field appearance="outline">
+                    <mat-label>Qualification</mat-label>
+                    <input matInput formControlName="qualification">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Year</mat-label>
+                    <mat-select formControlName="year">
+                        <mat-option *ngFor="let year of years" [value]="year">
+                            {{year}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>College</mat-label>
+                    <input matInput formControlName="college">
+                </mat-form-field>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <div class="button-area">
+        <button mat-stroked-button class="back-btn" type="button" (click)="back()">
+            <mat-icon>arrow_back</mat-icon>
+            Back
+        </button>
+        <button mat-raised-button class="next-btn" type="button" (click)="next()">
+            Next
+            <mat-icon>arrow_forward</mat-icon>
+        </button>
+    </div>
+</form>

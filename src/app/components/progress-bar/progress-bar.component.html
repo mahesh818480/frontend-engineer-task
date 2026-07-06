@@ -1,0 +1,43 @@
+<div class="stepper">
+
+    <div class="step">
+
+        <div class="circle" [class.active]="currentStep>=1">
+
+            1
+
+        </div>
+
+        <p>Step 1</p>
+
+    </div>
+
+    <div class="line" [class.active]="currentStep>1"></div>
+
+    <div class="step">
+
+        <div class="circle" [class.active]="currentStep>=2">
+
+            2
+
+        </div>
+
+        <p>Step 2</p>
+
+    </div>
+
+    <div class="line" [class.active]="currentStep>2"></div>
+
+    <div class="step">
+
+        <div class="circle" [class.active]="currentStep>=3">
+
+            3
+
+        </div>
+
+        <p>Step 3</p>
+
+    </div>
+
+</div>

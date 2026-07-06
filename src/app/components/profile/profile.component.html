@@ -1,0 +1,52 @@
+<div class="profile-container">
+    <h2>About Yourself</h2>
+    <form [formGroup]="profileForm">
+        <!-- About -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Tell us about yourself</mat-label>
+            <textarea matInput rows="5" formControlName="about">
+            </textarea>
+        </mat-form-field>
+        <!-- Passport -->
+        <div class="upload-card">
+            <mat-icon>cloud_upload</mat-icon>
+            <h3>Upload Passport Photo</h3>
+            <p>Choose image from your computer</p>
+            <input type="file" accept="image/*" (change)="passportUpload($event)">
+            <div class="selected-file" *ngIf="passportFile">
+                ✔ {{passportFile.name}}
+            </div>
+        </div>
+        <!-- Documents -->
+        <h3 class="doc-title">
+            Qualification Documents
+        </h3>
+        <div formArrayName="documents">
+            <div *ngFor="let doc of documents.controls;let i=index" [formGroupName]="i" class="document-card">
+                <mat-form-field appearance="outline">
+                    <mat-label>Document Name</mat-label>
+                    <input matInput formControlName="documentName">
+                </mat-form-field>
+                <div class="upload-btn">
+                    <input type="file" (change)="documentUpload($event,i)">
+                </div>
+                <button mat-icon-button color="warn" type="button" (click)="removeDocument(i)"
+                    *ngIf="documents.length>1">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </div>
+        <button mat-stroked-button type="button" class="add-btn" (click)="addDocument()">
+            <mat-icon>add</mat-icon>
+            Add Another Document
+        </button>
+        <div class="button-area">
+            <button mat-stroked-button type="button" (click)="back()">
+                Back
+            </button>
+            <button mat-raised-button color="primary" type="button" (click)="submit()">
+                Submit
+            </button>
+        </div>
+    </form>
+</div>

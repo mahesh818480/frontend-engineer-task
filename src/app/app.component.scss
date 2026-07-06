@@ -1,0 +1,46 @@
+
+body {
+    background: #f6f7fb;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f6f7fb;
+}
+
+.registration-card {
+    width: 900px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    overflow: hidden;
+}
+
+.header{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 25px;
+    border-bottom: 1px solid #eee;
+    h2 {
+       margin: 0;
+       font-size: 30px;
+       font-weight: 600;
+   }
+   
+   img {
+       width: 38px;
+       border-radius: 50%;
+   
+   
+   }
+}
+.progress-container {
+    padding: 30px;
+}
+.body {
+    padding: 35px;
+}

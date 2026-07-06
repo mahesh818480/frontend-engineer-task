@@ -1,0 +1,47 @@
+<h2>Basic Information</h2>
+<form [formGroup]="basicInfoForm">
+    <div class="row">
+        <mat-form-field appearance="outline">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="fullName">
+            <mat-error *ngIf="basicInfoForm.get('fullName')?.hasError('required')">
+                Full Name is required
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Username</mat-label>
+            <input matInput formControlName="userName">
+            <mat-error *ngIf="basicInfoForm.get('userName')?.hasError('required')">
+                Username is required
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div class="row">
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email">
+            <mat-error>
+                Enter valid email
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Mobile Number</mat-label>
+            <input matInput type="tel" formControlName="mobile" maxlength="10" (keypress)="numbersOnly($event)"
+                placeholder="Enter Mobile Number">
+            <mat-error *ngIf="basicInfoForm.get('mobile')?.hasError('required')">
+                Mobile Number is required
+            </mat-error>
+            <mat-error *ngIf="basicInfoForm.get('mobile')?.hasError('pattern')">
+                Enter valid 10-digit Mobile Number
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div class="btn-area">
+        <div class="btn-area">
+            <button mat-raised-button color="primary" type="button" class="next-btn" (click)="next()">
+                Next
+                <mat-icon>arrow_forward</mat-icon>
+            </button>
+        </div>
+    </div>
+</form>
